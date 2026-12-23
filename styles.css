@@ -4,14 +4,12 @@
 @font-face { font-family: "Acumin Condensed"; src: url("assets/fonts/acumin-condensed-regular.otf") format("opentype"); font-style: normal; font-weight: 400; font-display: block; }
 @font-face { font-family: "Acumin Condensed"; src: url("assets/fonts/acumin-condensed-medium.otf") format("opentype"); font-style: normal; font-weight: 500; font-display: block; }
 @font-face { font-family: "Acumin Condensed"; src: url("assets/fonts/acumin-condensed-bold.otf") format("opentype"); font-style: normal; font-weight: 700; font-display: block; }
-/* Paint the entrance on the normal text layer; never animate a text transform or opacity layer. */
 @property --entry-y { syntax: "<integer>"; inherits: false; initial-value: 0; }
 @property --entry-alpha { syntax: "<number>"; inherits: true; initial-value: 1; }
 * { box-sizing: border-box; }
 html { color-scheme: dark; }
 body {
   margin: 0;
-  min-height: 100vh;
   min-height: 100svh;
   padding: 24px;
   display: grid;
@@ -28,8 +26,8 @@ body::before {
   background: radial-gradient(circle, #292929 .55px, transparent 1.25px) 0 0 / 18px 18px;
   mask-image: radial-gradient(ellipse at center, transparent 15%, #000 53%, #0009 75%, transparent 100%);
 }
-.poster { position: relative; isolation: isolate; width: min(100%, calc((100vh - 48px) * .5625), 540px); width: min(100%, calc((100svh - 48px) * .5625), 540px); border-radius: 12px; box-shadow: 0 20px 70px #0009, 0 0 0 1px #fff1; aspect-ratio: 9 / 16; overflow: hidden; container-type: inline-size; background: #080808; text-transform: uppercase; }
-.photo { position: absolute; z-index: -2; inset: 0; background: url("assets/fondo-1440.webp") no-repeat; background-size: 139% auto; background-position: 44.87% 17.6%; }
+.poster { position: relative; isolation: isolate; width: clamp(320px, calc((100svh - 48px) * 390 / 844), 540px); height: clamp(480px, calc(100svh - 48px), 1168.6px); border-radius: 12px; box-shadow: 0 20px 70px #0009, 0 0 0 1px #fff1; overflow: hidden; container-type: size; background: #080808; text-transform: uppercase; }
+.photo { position: absolute; z-index: -2; inset: 0; background: url("assets/fondo-1440.webp") no-repeat; background-size: max(139cqw, 66.667cqh) auto; background-position: 44.87% 17.6%; }
 .poster::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,.67) 0%, rgba(0,0,0,.64) 23%, rgba(0,0,0,.46) 43%, rgba(0,0,0,.05) 60%, transparent 74%, rgba(0,0,0,.08) 91%, rgba(0,0,0,.28) 100%); }
 .brand { position: absolute; left: 8.8%; --brand-top: 6.35%; top: calc(var(--brand-top) + var(--entry-y, 0) * 1px); width: 27.9%; }
 .brand a { display: block; }
@@ -42,56 +40,46 @@ h1 span { display: block; white-space: nowrap; }
 .positions { margin: 2.9cqw 0 0; padding: 0; list-style: none; font-size: 4.05cqw; line-height: 1.24; letter-spacing: .13em; font-weight: 500; white-space: nowrap; }
 .positions li { position: relative; }
 .positions li::before { content: ""; position: absolute; width: .72cqw; height: .72cqw; background: currentColor; left: -3.2cqw; top: .48em; }
-.location { margin-top: 6.05cqw; font-family: "Acumin Condensed", "Arial Narrow", Arial, sans-serif; font-size: 2.963cqw; font-weight: 400; line-height: 1.41; letter-spacing: .06em; }
+.location { margin-top: 6.05cqw; font-family: "Acumin Condensed", "Arial Narrow", Arial, sans-serif; font-size: max(12px, 2.963cqw); font-weight: 400; line-height: 1.4; letter-spacing: .06em; }
 .location strong { font-weight: 700; }
-.fit { display: block; white-space: nowrap; }
-.contact { position: absolute; left: 0; right: 0; top: 76.65%; text-align: center; }
-.contact h2 { font-family: "Acumin SemiCondensed", "Arial Narrow", Arial, sans-serif; font-size: 4.444cqw; font-weight: 600; letter-spacing: .03em; line-height: 1.2; }
-.email { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 1.6cqw; min-width: 55.55cqw; padding-inline: 2.1cqw; height: 6.75cqw; border: .21cqw solid rgb(255 255 255 / var(--entry-alpha, 1)); border-radius: 999px; --email-fill: 255 255 255; background: rgb(var(--email-fill) / var(--entry-alpha, 1)); color: rgb(0 0 0 / var(--entry-alpha, 1)); box-shadow: 0 3px 12px rgb(0 0 0 / calc(.55 * var(--entry-alpha, 1))); text-decoration: none; margin-top: 3.55cqw; font-family: "Acumin Condensed", "Arial Narrow", Arial, sans-serif; font-size: 3.704cqw; font-weight: 500; letter-spacing: .03em; line-height: 1.05; white-space: nowrap; transition: background-color 140ms ease; }
-.email svg { flex: none; width: 3.3cqw; height: auto; aspect-ratio: 4 / 3; }
+
+.contact { position: absolute; left: 0; right: 0; bottom: 12%; text-align: center; }
+.contact h2 { font-family: "Acumin SemiCondensed", "Arial Narrow", Arial, sans-serif; font-size: max(17px, 4.444cqw); font-weight: 600; letter-spacing: .03em; line-height: 1.2; }
+.email { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 9px; width: 79%; padding-inline: 2.1cqw; height: max(44px, 6.75cqw); border: 1px solid rgb(255 255 255 / var(--entry-alpha, 1)); border-radius: 999px; --email-fill: 255 255 255; background: rgb(var(--email-fill) / var(--entry-alpha, 1)); color: rgb(0 0 0 / var(--entry-alpha, 1)); box-shadow: 0 3px 12px rgb(0 0 0 / calc(.55 * var(--entry-alpha, 1))); text-decoration: none; margin-top: 3.55cqw; font-family: "Acumin Condensed", "Arial Narrow", Arial, sans-serif; font-size: max(14px, 3.704cqw); font-weight: 500; letter-spacing: .03em; line-height: 1.05; white-space: nowrap; }
+.email svg { flex: none; width: max(19px, 3.3cqw); height: auto; aspect-ratio: 4 / 3; }
 .email-label { display: block; flex: none; position: relative; top: .105em; }
-/* Match the arroba ink height and baseline to Acumin capital letters. */
 .email-at { font-size: .864em; vertical-align: .162em; }
 @media (hover: hover) and (pointer: fine) { .email:hover { --email-fill: 230 230 230; } .address a:hover { text-decoration: underline; text-underline-offset: 3px; } }
 .email:active { --email-fill: 215 215 215; }
 .email:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
-.address { position: absolute; left: 0; right: 0; top: calc(88.15% + var(--entry-y, 0) * 1px); display: flex; justify-content: center; font-family: "Acumin Condensed", "Arial Narrow", Arial, sans-serif; font-size: 2.685cqw; font-weight: 500; line-height: 1.25; }
-.address .fit { transform-origin: center; color: inherit; text-decoration: none; }
+.address { position: absolute; left: 0; right: 0; --address-bottom: 5%; bottom: calc(var(--address-bottom) - var(--entry-y, 0) * 1px); padding-inline: 9%; text-align: center; font-family: "Acumin Condensed", "Arial Narrow", Arial, sans-serif; font-size: max(11px, 2.685cqw); font-weight: 500; line-height: 1.25; }
+.address a { color: inherit; text-decoration: none; }
 .address a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 2px; }
 @media (max-width: 600px) {
   body { padding: 0; }
   body::before { display: none; }
-  .poster { width: 100%; height: 100vh; height: 100dvh; min-height: 480px; aspect-ratio: auto; border-radius: 0; box-shadow: none; }
-  .photo { background-size: max(139%, 66.667dvh, 320px) auto; }
-  .location { font-size: max(12px, 2.963cqw); line-height: 1.4; }
-  .location .fit { display: inline; white-space: normal; }
-  .contact { top: auto; bottom: 12%; }
-  .contact h2 { font-size: max(17px, 4.444cqw); }
-  .email { width: max(79%, 55.55cqw); height: max(44px, 6.75cqw); font-size: max(14px, 3.704cqw); gap: 9px; border-width: 1px; }
-  .email svg { width: max(19px, 3.3cqw); }
-  .address { top: auto; --address-bottom: 5%; bottom: calc(var(--address-bottom) - var(--entry-y, 0) * 1px); padding-inline: 9%; text-align: center; font-size: max(11px, 2.685cqw); }
-  .address .fit { width: auto; white-space: normal; }
-  @media (max-height: 650px) {
-    .photo { background-size: max(130%, 66.667dvh, 320px) auto; background-position: 44.87% 48%; }
-    .brand { --brand-top: 5%; }
-    .recruitment { top: 18%; }
-    .location { margin-top: 4cqw; }
-    .contact { bottom: 11%; }
-    .address { --address-bottom: 3%; text-shadow: 0 1px 5px #000; }
-  }
-  @media (max-height: 550px) { .photo { background-size: max(120%, 66.667dvh, 320px) auto; background-position: 44.87% 53%; } }
+  .poster { width: 100%; height: max(480px, 100dvh); border-radius: 0; box-shadow: none; }
 }
-@media (prefers-reduced-motion: reduce) { .email { transition: none; } }
+@container (min-aspect-ratio: 11/20) {
+  .photo { background-size: max(130cqw, 66.667cqh) auto; background-position: 44.87% 48%; }
+  .brand { --brand-top: 5%; }
+  .recruitment { top: 18%; }
+  .location { margin-top: 4cqw; }
+  .contact { bottom: 11%; }
+  .address { --address-bottom: 3%; text-shadow: 0 1px 5px #000; }
+}
+@container (min-aspect-ratio: 7/10) {
+  .photo { background-size: max(120cqw, 66.667cqh) auto; background-position: 44.87% 53%; }
+  h1 { font-size: min(7.023cqw, 5.5cqh); }
+  .positions { font-size: min(4.05cqw, 3.3cqh); }
+  .location { font-size: max(12px, min(2.963cqw, 2.5cqh)); margin-top: 2.5cqh; }
+}
 
-@media (pointer: coarse) {
-  .email::before { content: ""; position: absolute; inset: min(0px, calc((100% - 44px) / 2)) 0; }
-}
 @media (prefers-reduced-motion: no-preference) {
   .brand, h1, .positions, .location, .contact h2, .email, .address { animation: arrive 520ms cubic-bezier(.22,.65,.36,1) both; }
   h1, .positions, .location, .contact h2, .email { position: relative; top: calc(var(--entry-y, 0) * 1px); }
   h1, .positions, .location, .contact h2, .address { color: rgb(255 255 255 / var(--entry-alpha, 1)); }
-  .email { transition: none; }
-  .email:hover, .email:active { transition: background-color 140ms ease; }
+
   :where(.fonts-pending) :is(.brand, h1, .positions, .location, .contact h2, .email, .address) { animation-play-state: paused; }
   h1 { animation-delay: 80ms; }
   .positions { animation-delay: 150ms; }
@@ -105,8 +93,7 @@ h1 span { display: block; white-space: nowrap; }
     90%, 100% { --entry-alpha: 1; --entry-y: 0; }
   }
 }
-/* On short landscape phones keep text readable; allow vertical scrolling. */
-@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+@media (max-width: 600px) and (min-aspect-ratio: 1/1), (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
   body { padding: 12px; }
-  .poster { width: min(100%, 320px); height: auto; min-height: 0; aspect-ratio: 9 / 16; }
+  .poster { width: min(100%, 320px); height: 568px; }
 }
