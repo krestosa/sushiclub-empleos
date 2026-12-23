@@ -29,7 +29,7 @@ body::before {
   mask-image: radial-gradient(ellipse at center, transparent 15%, #000 53%, #0009 75%, transparent 100%);
 }
 .poster { position: relative; isolation: isolate; width: min(100%, calc((100vh - 48px) * .5625), 540px); width: min(100%, calc((100svh - 48px) * .5625), 540px); border-radius: 12px; box-shadow: 0 20px 70px #0009, 0 0 0 1px #fff1; aspect-ratio: 9 / 16; overflow: hidden; container-type: inline-size; background: #080808; text-transform: uppercase; }
-.photo { position: absolute; z-index: -2; inset: 0; background: url("assets/fondo.webp") no-repeat; background-size: 139% auto; background-position: 44.87% 17.6%; }
+.photo { position: absolute; z-index: -2; inset: 0; background: url("assets/fondo-1440.webp") no-repeat; background-size: 139% auto; background-position: 44.87% 17.6%; }
 .poster::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,.67) 0%, rgba(0,0,0,.64) 23%, rgba(0,0,0,.46) 43%, rgba(0,0,0,.05) 60%, transparent 74%, rgba(0,0,0,.08) 91%, rgba(0,0,0,.28) 100%); }
 .brand { position: absolute; left: 8.8%; --brand-top: 6.35%; top: calc(var(--brand-top) + var(--entry-y, 0) * 1px); width: 27.9%; }
 .brand a { display: block; }
@@ -47,11 +47,11 @@ h1 span { display: block; white-space: nowrap; }
 .fit { display: block; white-space: nowrap; }
 .contact { position: absolute; left: 0; right: 0; top: 76.65%; text-align: center; }
 .contact h2 { font-family: "Acumin SemiCondensed", "Arial Narrow", Arial, sans-serif; font-size: 4.444cqw; font-weight: 600; letter-spacing: .03em; line-height: 1.2; }
-.email { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 1.6cqw; min-width: 55.55cqw; padding-inline: 2.1cqw; height: 6.75cqw; border: .21cqw solid rgb(255 255 255 / var(--entry-alpha, 1)); border-radius: 999px; --email-fill: 255 255 255; background: rgb(var(--email-fill) / var(--entry-alpha, 1)); color: rgb(17 17 17 / var(--entry-alpha, 1)); text-decoration: none; margin-top: 3.55cqw; font-family: "Acumin Condensed", "Arial Narrow", Arial, sans-serif; font-size: 3.704cqw; font-weight: 400; letter-spacing: .03em; line-height: 1.05; white-space: nowrap; transition: background-color 140ms ease; }
+.email { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 1.6cqw; min-width: 55.55cqw; padding-inline: 2.1cqw; height: 6.75cqw; border: .21cqw solid rgb(255 255 255 / var(--entry-alpha, 1)); border-radius: 999px; --email-fill: 255 255 255; background: rgb(var(--email-fill) / var(--entry-alpha, 1)); color: rgb(0 0 0 / var(--entry-alpha, 1)); box-shadow: 0 3px 12px rgb(0 0 0 / calc(.55 * var(--entry-alpha, 1))); text-decoration: none; margin-top: 3.55cqw; font-family: "Acumin Condensed", "Arial Narrow", Arial, sans-serif; font-size: 3.704cqw; font-weight: 500; letter-spacing: .03em; line-height: 1.05; white-space: nowrap; transition: background-color 140ms ease; }
 .email svg { flex: none; width: 3.3cqw; height: auto; aspect-ratio: 4 / 3; }
 .email-label { display: block; flex: none; position: relative; top: .105em; }
 /* Match the arroba ink height and baseline to Acumin capital letters. */
-.email-at { font-size: .867em; vertical-align: .16em; }
+.email-at { font-size: .864em; vertical-align: .162em; }
 @media (hover: hover) and (pointer: fine) { .email:hover { --email-fill: 230 230 230; } .address a:hover { text-decoration: underline; text-underline-offset: 3px; } }
 .email:active { --email-fill: 215 215 215; }
 .email:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
@@ -87,22 +87,22 @@ h1 span { display: block; white-space: nowrap; }
   .email::before { content: ""; position: absolute; inset: min(0px, calc((100% - 44px) / 2)) 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .brand, h1, .positions, .location, .contact h2, .email, .address { animation: arrive 360ms cubic-bezier(.23,1,.32,1) both; }
+  .brand, h1, .positions, .location, .contact h2, .email, .address { animation: arrive 520ms cubic-bezier(.22,.65,.36,1) both; }
   h1, .positions, .location, .contact h2, .email { position: relative; top: calc(var(--entry-y, 0) * 1px); }
   h1, .positions, .location, .contact h2, .address { color: rgb(255 255 255 / var(--entry-alpha, 1)); }
   .email { transition: none; }
   .email:hover, .email:active { transition: background-color 140ms ease; }
   :where(.fonts-pending) :is(.brand, h1, .positions, .location, .contact h2, .email, .address) { animation-play-state: paused; }
-  h1 { animation-delay: 100ms; }
-  .positions { animation-delay: 180ms; }
-  .location { animation-delay: 260ms; }
-  .contact h2 { animation-delay: 380ms; }
-  .email { animation-delay: 460ms; }
-  .address { animation-delay: 540ms; }
+  h1 { animation-delay: 80ms; }
+  .positions { animation-delay: 150ms; }
+  .location { animation-delay: 220ms; }
+  .contact h2 { animation-delay: 300ms; }
+  .email { animation-delay: 370ms; }
+  .address { animation-delay: 440ms; }
   .brand:focus-within, .email:focus-visible, .address:focus-within { animation-delay: 0ms; animation-duration: 0ms; }
   @keyframes arrive {
     from { --entry-alpha: 0; --entry-y: 7; }
-    85%, 100% { --entry-alpha: 1; --entry-y: 0; }
+    90%, 100% { --entry-alpha: 1; --entry-y: 0; }
   }
 }
 /* On short landscape phones keep text readable; allow vertical scrolling. */
