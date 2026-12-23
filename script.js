@@ -3,7 +3,9 @@ const poster = document.querySelector('.poster');
 function fitText() {
   const width = poster.clientWidth;
   if (!width) return;
+  const mobile = window.matchMedia('(max-width: 600px)').matches;
   for (const line of document.querySelectorAll('.fit')) {
+    if (mobile) { line.style.transform = ''; continue; }
     if (line.offsetWidth) line.style.transform = 'scaleX(' + (width * Number(line.dataset.width) / 100 / line.offsetWidth) + ')';
   }
   const email = document.querySelector('.email');

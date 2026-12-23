@@ -1,8 +1,26 @@
 * { box-sizing: border-box; }
 html { color-scheme: dark; }
-body { margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; background: #050505; color: #fff; font-family: Arial, Helvetica, sans-serif; }
-.poster { position: relative; isolation: isolate; width: min(100%, 56.25vh); width: min(100%, 56.25svh); aspect-ratio: 9 / 16; overflow: hidden; container-type: inline-size; background: #080808; text-transform: uppercase; }
-.photo { position: absolute; z-index: -2; inset: 0; background: url("assets/fondo.jpg") no-repeat; background-size: 139% auto; background-position: 44.87% 17.6%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 24px;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 50% 40%, #514740, #35312f 48%, #272625 100%);
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, #f4e7dc22 .75px, transparent 1.2px) 0 0 / 18px 18px;
+  mask-image: radial-gradient(ellipse at center, transparent 12%, #000 92%);
+}
+.poster { position: relative; isolation: isolate; width: min(100%, calc((100vh - 48px) * .5625), 540px); width: min(100%, calc((100svh - 48px) * .5625), 540px); border-radius: 12px; box-shadow: 0 20px 70px #160e0b66, 0 0 0 1px #fff1; aspect-ratio: 9 / 16; overflow: hidden; container-type: inline-size; background: #080808; text-transform: uppercase; }
+.photo { position: absolute; z-index: -2; inset: 0; background: url("assets/fondo.webp") no-repeat; background-size: 139% auto; background-position: 44.87% 17.6%; }
 .poster::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,.67) 0%, rgba(0,0,0,.64) 23%, rgba(0,0,0,.46) 43%, rgba(0,0,0,.05) 60%, transparent 74%, rgba(0,0,0,.08) 91%, rgba(0,0,0,.28) 100%); }
 .brand { position: absolute; left: 8.8%; top: 6.35%; width: 27.9%; }
 .brand img { display: block; width: 100%; height: auto; }
@@ -26,7 +44,20 @@ h1 span { display: block; white-space: nowrap; }
 .email:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 .address { position: absolute; left: 0; right: 0; top: 88.15%; display: flex; justify-content: center; font-family: "Arial Narrow", "Bahnschrift Condensed", "Roboto Condensed", Arial, sans-serif; font-size: 2.45cqw; line-height: 1.25; }
 .address .fit { transform-origin: center; }
-@media (max-width: 600px) { .poster { width: 100%; } }
+@media (max-width: 600px) {
+  body { padding: 0; }
+  body::before { display: none; }
+  .poster { width: 100%; min-height: 100vh; min-height: 100svh; border-radius: 0; box-shadow: none; }
+  .photo { background-size: max(139%, 66.667svh) auto; }
+  .location { font-size: max(12px, 2.8cqw); line-height: 1.4; }
+  .location .fit { display: inline; white-space: normal; }
+  .contact { top: auto; bottom: 12%; }
+  .contact h2 { font-size: max(17px, 4.12cqw); }
+  .email { width: max(79%, 55.55cqw); height: max(44px, 6.75cqw); font-size: max(14px, 3.55cqw); gap: 8px; border-width: 1px; }
+  .email svg { width: 15px; height: 12px; }
+  .address { top: auto; bottom: 5%; padding-inline: 9%; text-align: center; font-size: max(11px, 2.45cqw); }
+  .address .fit { width: auto; white-space: normal; }
+}
 @media (prefers-reduced-motion: reduce) { .email { transition: none; } .email:active { transform: none; } }
 
 @media (pointer: coarse) {
@@ -37,7 +68,7 @@ h1 span { display: block; white-space: nowrap; }
   .recruitment { animation-delay: 45ms; }
   .contact { animation-delay: 105ms; }
   @keyframes arrive {
-    from { opacity: .65; transform: translateY(5px); }
+    from { opacity: .9; transform: translateY(4px); }
     to { opacity: 1; transform: translateY(0); }
   }
 }
