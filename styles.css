@@ -7,7 +7,7 @@ body {
   padding: 24px;
   display: grid;
   place-items: center;
-  background: radial-gradient(ellipse at 50% 40%, #514740, #35312f 48%, #272625 100%);
+  background: #000;
   color: #fff;
   font-family: Arial, Helvetica, sans-serif;
 }
@@ -16,10 +16,10 @@ body::before {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(circle, #f4e7dc22 .75px, transparent 1.2px) 0 0 / 18px 18px;
-  mask-image: radial-gradient(ellipse at center, transparent 12%, #000 92%);
+  background: radial-gradient(circle, #292929 .55px, transparent 1.25px) 0 0 / 18px 18px;
+  mask-image: radial-gradient(ellipse at center, transparent 15%, #000 53%, #0009 75%, transparent 100%);
 }
-.poster { position: relative; isolation: isolate; width: min(100%, calc((100vh - 48px) * .5625), 540px); width: min(100%, calc((100svh - 48px) * .5625), 540px); border-radius: 12px; box-shadow: 0 20px 70px #160e0b66, 0 0 0 1px #fff1; aspect-ratio: 9 / 16; overflow: hidden; container-type: inline-size; background: #080808; text-transform: uppercase; }
+.poster { position: relative; isolation: isolate; width: min(100%, calc((100vh - 48px) * .5625), 540px); width: min(100%, calc((100svh - 48px) * .5625), 540px); border-radius: 12px; box-shadow: 0 20px 70px #0009, 0 0 0 1px #fff1; aspect-ratio: 9 / 16; overflow: hidden; container-type: inline-size; background: #080808; text-transform: uppercase; }
 .photo { position: absolute; z-index: -2; inset: 0; background: url("assets/fondo.webp") no-repeat; background-size: 139% auto; background-position: 44.87% 17.6%; }
 .poster::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,.67) 0%, rgba(0,0,0,.64) 23%, rgba(0,0,0,.46) 43%, rgba(0,0,0,.05) 60%, transparent 74%, rgba(0,0,0,.08) 91%, rgba(0,0,0,.28) 100%); }
 .brand { position: absolute; left: 8.8%; top: 6.35%; width: 27.9%; }
@@ -36,19 +36,20 @@ h1 span { display: block; white-space: nowrap; }
 .fit { display: block; width: max-content; white-space: nowrap; transform-origin: left center; }
 .contact { position: absolute; left: 0; right: 0; top: 76.65%; text-align: center; }
 .contact h2 { font-size: 4.12cqw; font-weight: 600; letter-spacing: .035cqw; line-height: 1.2; }
-.email { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 1.25cqw; width: 55.55cqw; height: 6.75cqw; border: .21cqw solid #fff; border-radius: 999px; color: inherit; text-decoration: none; margin-top: 3.55cqw; font-family: "Arial Narrow", "Bahnschrift Condensed", "Roboto Condensed", Arial, sans-serif; font-size: 3.55cqw; font-weight: 400; white-space: nowrap; transition: transform 140ms cubic-bezier(.23,1,.32,1), background-color 140ms ease, color 140ms ease; }
+.email { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 1.25cqw; width: 55.55cqw; height: 6.75cqw; border: .21cqw solid #fff; border-radius: 999px; background: #fff; color: #111; text-decoration: none; margin-top: 3.55cqw; font-family: "Arial Narrow", "Bahnschrift Condensed", "Roboto Condensed", Arial, sans-serif; font-size: 3.55cqw; font-weight: 400; white-space: nowrap; transition: transform 140ms cubic-bezier(.23,1,.32,1), background-color 140ms ease, color 140ms ease; }
 .email svg { flex: none; width: 2.25cqw; height: 1.75cqw; }
 .email span { display: inline-block; flex: none; }
-@media (hover: hover) and (pointer: fine) { .email:hover { background: #fff; color: #111; } }
+@media (hover: hover) and (pointer: fine) { .email:hover { background: #e6e6e6; color: #111; } .address a:hover { text-decoration: underline; text-underline-offset: 3px; } }
 .email:active { transform: scale(.97); }
 .email:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 .address { position: absolute; left: 0; right: 0; top: 88.15%; display: flex; justify-content: center; font-family: "Arial Narrow", "Bahnschrift Condensed", "Roboto Condensed", Arial, sans-serif; font-size: 2.45cqw; line-height: 1.25; }
-.address .fit { transform-origin: center; }
+.address .fit { transform-origin: center; color: inherit; text-decoration: none; }
+.address a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 2px; }
 @media (max-width: 600px) {
   body { padding: 0; }
   body::before { display: none; }
-  .poster { width: 100%; min-height: 100vh; min-height: 100svh; border-radius: 0; box-shadow: none; }
-  .photo { background-size: max(139%, 66.667svh) auto; }
+  .poster { width: 100%; height: 100vh; height: 100dvh; min-height: 480px; aspect-ratio: auto; border-radius: 0; box-shadow: none; }
+  .photo { background-size: max(139%, 66.667dvh, 320px) auto; }
   .location { font-size: max(12px, 2.8cqw); line-height: 1.4; }
   .location .fit { display: inline; white-space: normal; }
   .contact { top: auto; bottom: 12%; }
@@ -57,6 +58,15 @@ h1 span { display: block; white-space: nowrap; }
   .email svg { width: 15px; height: 12px; }
   .address { top: auto; bottom: 5%; padding-inline: 9%; text-align: center; font-size: max(11px, 2.45cqw); }
   .address .fit { width: auto; white-space: normal; }
+  @media (max-height: 650px) {
+    .photo { background-size: max(130%, 66.667dvh, 320px) auto; background-position: 44.87% 48%; }
+    .brand { top: 5%; }
+    .recruitment { top: 18%; }
+    .location { margin-top: 4cqw; }
+    .contact { bottom: 11%; }
+    .address { bottom: 3%; text-shadow: 0 1px 5px #000; }
+  }
+  @media (max-height: 550px) { .photo { background-size: max(120%, 66.667dvh, 320px) auto; background-position: 44.87% 53%; } }
 }
 @media (prefers-reduced-motion: reduce) { .email { transition: none; } .email:active { transform: none; } }
 
@@ -64,11 +74,21 @@ h1 span { display: block; white-space: nowrap; }
   .email::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: max(44px, 100%); transform: translateY(-50%); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .brand, .recruitment, .contact { animation: arrive 220ms cubic-bezier(.23,1,.32,1) both; }
-  .recruitment { animation-delay: 45ms; }
-  .contact { animation-delay: 105ms; }
+  .brand, h1, .positions, .location, .contact h2, .email, .address { animation: arrive 360ms cubic-bezier(.23,1,.32,1) backwards; }
+  h1 { animation-delay: 100ms; }
+  .positions { animation-delay: 180ms; }
+  .location { animation-delay: 260ms; }
+  .contact h2 { animation-delay: 380ms; }
+  .email { animation-delay: 460ms; }
+  .address { animation-delay: 540ms; }
+  .email:focus-visible, .email:active, .address:focus-within { animation: none; }
   @keyframes arrive {
-    from { opacity: .9; transform: translateY(4px); }
+    from { opacity: 0; transform: translateY(7px); }
     to { opacity: 1; transform: translateY(0); }
   }
+}
+/* On short landscape phones keep text readable; allow vertical scrolling. */
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  body { padding: 12px; }
+  .poster { width: min(100%, 320px); height: auto; min-height: 0; aspect-ratio: 9 / 16; }
 }
