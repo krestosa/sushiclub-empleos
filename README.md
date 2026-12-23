@@ -1,3 +1,5 @@
-# SushiClub — búsqueda laboral
+# SushiClub - búsqueda laboral
 
-Abrir index.html directamente. Sin dependencias ni servidor. Composición 9:16, fotografía optimizada en WebP (2880 × 4320), logo SVG original, texto HTML editable y enlace mailto. Las fuentes de sistema y el tratamiento del fondo aproximan la referencia.
+Sitio estático responsive, sin dependencias de ejecución. Abrir index.html o servir la carpeta con cualquier servidor estático.
+
+Fotografía WebP, logo SVG y las seis variantes Acumin Pro suministradas por el usuario en assets/fonts. Fallbacks CSS locales del navegador. Las animaciones esperan las fuentes y mantienen el estado de composición final.
