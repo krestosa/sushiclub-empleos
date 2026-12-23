@@ -1,0 +1,29 @@
+* { box-sizing: border-box; }
+html { color-scheme: dark; }
+body { margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; background: #050505; color: #fff; font-family: Arial, Helvetica, sans-serif; }
+.poster { position: relative; isolation: isolate; width: min(100%, 56.25vh); width: min(100%, 56.25svh); aspect-ratio: 9 / 16; overflow: hidden; container-type: inline-size; background: #080808; text-transform: uppercase; }
+.photo { position: absolute; z-index: -2; inset: 0; background: url("assets/fondo.jpg") no-repeat; background-size: 139% auto; background-position: 44.87% 17.6%; }
+.poster::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,.53) 0%, rgba(0,0,0,.49) 23%, rgba(0,0,0,.33) 43%, rgba(0,0,0,.05) 60%, transparent 74%, rgba(0,0,0,.08) 91%, rgba(0,0,0,.28) 100%); }
+.brand { position: absolute; left: 8.8%; top: 6.35%; width: 27.9%; }
+.brand img { display: block; width: 100%; height: auto; }
+.recruitment { position: absolute; left: 9.15%; right: 6%; top: 21.45%; }
+h1, h2, p { margin: 0; }
+h1 { font-size: 6.72cqw; line-height: 1.055; font-weight: 700; letter-spacing: .03cqw; }
+h1 span { display: block; white-space: nowrap; }
+.positions { margin: 2.9cqw 0 0; padding: 0; list-style: none; font-size: 3.62cqw; line-height: 1.24; letter-spacing: .39cqw; font-weight: 400; white-space: nowrap; }
+.positions li { position: relative; }
+.positions li::before { content: ""; position: absolute; width: .72cqw; height: .72cqw; background: #fff; left: -3.2cqw; top: .48em; }
+.location { margin-top: 6.05cqw; font-family: "Arial Narrow", "Bahnschrift Condensed", "Roboto Condensed", Arial, sans-serif; font-size: 2.8cqw; font-weight: 400; line-height: 1.5; letter-spacing: .12cqw; }
+.location strong { font-weight: 700; }
+.fit { display: block; width: max-content; white-space: nowrap; transform-origin: left center; }
+.contact { position: absolute; left: 0; right: 0; top: 76.65%; text-align: center; }
+.contact h2 { font-size: 4.12cqw; font-weight: 600; letter-spacing: .035cqw; line-height: 1.2; }
+.email { display: inline-flex; align-items: center; justify-content: center; gap: 1.25cqw; width: 55.55cqw; height: 6.75cqw; border: .21cqw solid #fff; border-radius: 999px; color: inherit; text-decoration: none; margin-top: 3.55cqw; font-family: "Arial Narrow", "Bahnschrift Condensed", "Roboto Condensed", Arial, sans-serif; font-size: 3.55cqw; font-weight: 400; white-space: nowrap; transition: background-color .16s, color .16s; }
+.email svg { flex: none; width: 2.25cqw; height: 1.75cqw; }
+.email span { display: inline-block; }
+.email:hover, .email:focus-visible { background: #fff; color: #111; }
+.email:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.address { position: absolute; left: 0; right: 0; top: 88.15%; display: flex; justify-content: center; font-family: "Arial Narrow", "Bahnschrift Condensed", "Roboto Condensed", Arial, sans-serif; font-size: 2.45cqw; line-height: 1.25; }
+.address .fit { transform-origin: center; }
+@media (max-width: 600px) { .poster { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .email { transition: none; } }
