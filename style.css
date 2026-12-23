@@ -79,8 +79,6 @@ h1 span { display: block; white-space: nowrap; }
   .brand, h1, .positions, .location, .contact h2, .email, .address { animation: arrive 400ms cubic-bezier(.22,.65,.36,1) both; }
   h1, .positions, .location, .contact h2, .email { position: relative; top: calc(var(--entry-y, 0) * 1px); }
   h1, .positions, .location, .contact h2, .address { color: rgb(255 255 255 / var(--entry-alpha, 1)); }
-
-  :where(.fonts-pending) :is(.brand, h1, .positions, .location, .contact h2, .email, .address) { animation-play-state: paused; }
   h1 { animation-delay: 60ms; }
   .positions { animation-delay: 120ms; }
   .location { animation-delay: 180ms; }
